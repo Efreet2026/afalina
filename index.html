@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Афалина — аквариумы и рыбки</title>
+  <meta name="description" content="Зоомагазин «Афалина»: живые рыбки, аквариумы, растения, декор, корм и оборудование. Соберём и запустим аквариум под ключ.">
+  <meta name="theme-color" content="#071a1b">
+  <meta property="og:title" content="Афалина — аквариумы и рыбки">
+  <meta property="og:description" content="Живые рыбки, аквариумы, растения, декор, корм и оборудование. Аквариум под ключ.">
+  <meta property="og:image" content="img/og.jpg">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Montserrat+Alternates:wght@300;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Общие градиенты и маленькие рыбки для рисунков аквариумов -->
+<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b958e"/><stop offset=".55" stop-color="#0f6964"/><stop offset="1" stop-color="#0a4a46"/></linearGradient>
+    <linearGradient id="gBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dffffa" stop-opacity=".26"/><stop offset="1" stop-color="#dffffa" stop-opacity="0"/></linearGradient>
+    <linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9b688"/><stop offset="1" stop-color="#8b7a57"/></linearGradient>
+    <linearGradient id="gBag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fe0e4" stop-opacity=".42"/><stop offset="1" stop-color="#2a9c9e" stop-opacity=".62"/></linearGradient>
+    <linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffab6e"/><stop offset="1" stop-color="#e8691c"/></linearGradient>
+    <symbol id="sNeon" viewBox="0 0 20 8">
+      <path d="M5 4 .5 1.2 1.6 4 .5 6.8z" fill="#cfe6ea" fill-opacity=".55"/>
+      <path d="M4.5 4C6 1.6 12 1.2 16 2.4c2.4.6 3.6 1.2 3.6 1.6 0 .6-1.4 1.4-3.6 1.8-4 1-10 .6-11.5-1.8z" fill="#a3b6aa"/>
+      <path d="M5 4.4c3 1.8 7 2 9.6 1.5V4.6C11 5 7.5 4.8 5 4.4z" fill="#e8394d"/>
+      <path d="M5.2 3.7c3.8-.6 8.3-.7 12.2-.1" stroke="#38d9ff" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      <circle cx="17.2" cy="3.7" r=".8" fill="#0b1114"/>
+    </symbol>
+    <symbol id="sGuppy" viewBox="0 0 22 10">
+      <path d="M9 5 1 .6Q-.6 5 1 9.4z" fill="#ff7a3a"/>
+      <path d="M9 5 3 2.2Q2.2 5 3 7.8z" fill="#e8394d" fill-opacity=".7"/>
+      <path d="M8.5 5c1.5-1.8 6.5-2.2 10.1-1.2 2 .5 2.8 1 2.8 1.3 0 .5-1.4 1.2-3.4 1.4-3.5.5-8 .1-9.5-1.5z" fill="#b9c2a8"/>
+      <path d="M11 3.7q2-2.6 5.2-.6z" fill="#ff9a4a"/>
+      <circle cx="19" cy="4.7" r=".75" fill="#111"/>
+    </symbol>
+    <symbol id="sAngel" viewBox="0 0 16 22">
+      <path d="M6 7 3 .5 1 9z" fill="#d6dedb" fill-opacity=".8"/>
+      <path d="m6 15-3 6.5L1 13z" fill="#d6dedb" fill-opacity=".8"/>
+      <path d="M2.5 11 0 8.2.6 11 0 13.8z" fill="#d6dedb" fill-opacity=".6"/>
+      <path d="M2.5 11c.5-4.5 5.5-6 9-3.4 2.1 1.5 4.1 2.8 4.1 3.4s-2 1.9-4.1 3.4c-3.5 2.6-8.5 1.1-9-3.4z" fill="#e8eeeb"/>
+      <path d="M7.2 6h1.4l-.2 10H7z" fill="#1f2422"/>
+      <path d="M4.2 7.5h1v7.1h-1z" fill="#1f2422" fill-opacity=".8"/>
+      <path d="m11.8 8 .8.3v5.4l-.8.3z" fill="#1f2422"/>
+      <circle cx="13" cy="10.4" r=".7" fill="#b3402f"/>
+    </symbol>
+  </defs>
+</svg>
+
+<canvas class="drift" id="drift" aria-hidden="true"></canvas>
+
+<!-- Шапка — крышка аквариума со светильником -->
+<header class="lid">
+  <div class="lid-in">
+    <a class="brand" href="#top" aria-label="Зоомагазин «Афалина», в начало страницы">
+      <img class="brand-badge" src="img/logo-badge.webp" alt="" width="46" height="46">
+      <img class="brand-word" src="img/wordmark.webp" alt="Зоомагазин «Афалина»" width="144" height="40">
+    </a>
+    <nav class="nav" id="nav" aria-label="Разделы">
+      <a href="#catalog">Каталог</a>
+      <a href="#fish">Рыбки</a>
+      <a href="#tanks">Аквариумы</a>
+      <a href="#launch">Как запустить</a>
+      <a href="#services">Услуги</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <a class="lid-phone" href="tel:+79990000000">+7 (999) 000-00-00</a>
+    <button class="cart-btn" type="button" data-open-cart aria-label="Открыть корзину">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      <span class="count" data-cart-count hidden>0</span>
+    </button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+      Меню
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <!-- Первый экран: живой аквариум -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="tank" data-tank="day">
+      <canvas class="tank-water" aria-hidden="true"></canvas>
+      <canvas class="tank-life" role="img" aria-label="Живой аквариум: стайка неонов, скалярии, гуппи и сомики-коридорасы среди растений"></canvas>
+      <div class="tank-copy" data-avoid>
+        <h1 id="hero-title">Живой мир, на который хочется смотреть</h1>
+        <p class="lead">«Афалина» — зоомагазин для аквариумистов. Рыбки, аквариумы, растения, декор, корм и оборудование. Поможем собрать аквариум и запустить его так, чтобы он радовал годами.</p>
+        <div class="actions">
+          <a class="btn btn-coral" href="#fish">Выбрать рыбок</a>
+          <a class="btn btn-glass" href="#tanks">Аквариум под ключ</a>
+        </div>
+        <button class="feed" type="button" data-feed="day">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 4 2.4 1.1-1 2.3L5 6.3zm8 2.5 2.5.6-.6 2.5-2.5-.6zM8 12.5l2.4 1-1 2.4-2.4-1zm8.5 2 2.5.6-.6 2.4-2.5-.6zM11 18l2 .8-.8 2-2-.8z" fill="currentColor"/></svg>
+          <span>Покормить рыбок</span><small>или нажмите на воду</small>
+        </button>
+      </div>
+      <button class="btn btn-glass calm-btn" type="button" data-calm="day" data-avoid>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 9.5c3-2.2 6 2.2 9 0s6-2.2 9 0M3 15.5c3-2.2 6 2.2 9 0s6-2.2 9 0"/></svg>
+        Минута тишины
+      </button>
+    </div>
+  </section>
+
+  <!-- Что есть в магазине -->
+  <section class="band" id="catalog" aria-labelledby="catalog-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="catalog-title">Всё для аквариума в одном магазине</h2>
+        <p>Живые рыбки и растения, аквариумы любого объёма, оборудование и корм. Подскажем, кто с кем уживётся и что нужно именно вашему аквариуму.</p>
+      </div>
+      <ul class="shelf">
+        <li>
+          <div class="pic">
+            <svg viewBox="0 0 120 110" aria-hidden="true">
+              <ellipse cx="60" cy="104" rx="28" ry="3.5" fill="#011a19" fill-opacity=".55"/>
+              <path d="M60 22C50 27 30 46 30 72c0 20 12 31 30 31s30-11 30-31c0-26-20-45-30-50z" fill="url(#gBag)"/>
+              <path d="M60 22c-8 4-20 16-26 32 9-3 17-4 26-4s17 1 26 4c-6-16-18-28-26-32z" fill="#e8ffff" fill-opacity=".07"/>
+              <path d="M34 54c9-3 17-4 26-4s17 1 26 4" fill="none" stroke="#c9fbff" stroke-opacity=".75" stroke-width="1.4"/>
+              <use href="#sGuppy" x="38" y="64" width="38" height="17"/>
+              <circle cx="74" cy="62" r="2.2" fill="none" stroke="#e0ffff" stroke-opacity=".8" stroke-width="1"/>
+              <circle cx="70" cy="70" r="1.4" fill="none" stroke="#e0ffff" stroke-opacity=".7" stroke-width="1"/>
+              <circle cx="77" cy="74" r="1" fill="none" stroke="#e0ffff" stroke-opacity=".6" stroke-width="1"/>
+              <path d="M40 64c-3 10-2 20 4 28" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+              <path d="M60 22C50 27 30 46 30 72c0 20 12 31 30 31s30-11 30-31c0-26-20-45-30-50z" fill="none" stroke="#d6fdff" stroke-opacity=".6" stroke-width="1.6"/>
+              <path d="m55 23 5-9 5 9" fill="#d6fdff" fill-opacity=".3" stroke="#d6fdff" stroke-opacity=".6" stroke-width="1.4" stroke-linejoin="round"/>
+              <path d="M60 14c-4-5-11-6-14-3m14 3c4-5 11-6 14-3" fill="none" stroke="#d6fdff" stroke-opacity=".7" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Рыбки</h3>
+            <p>Неоны, гуппи, скалярии, петушки, сомики и морские рыбы. Перед продажей все проходят карантин.</p>
+          </div>
+        </li>
+        <li>
+          <div class="pic">
+            <svg viewBox="0 0 120 110" aria-hidden="true">
+              <ellipse cx="60" cy="104" rx="46" ry="3.5" fill="#011a19" fill-opacity=".55"/>
+              <rect x="16" y="40" width="88" height="62" rx="3" fill="url(#gWater)"/>
+              <path d="M30 40h60l14 62H16z" fill="url(#gBeam)"/>
+              <path d="M17 92q40-6 86-1v10H17z" fill="url(#gSand)"/>
+              <path d="M24 92c-2-14 2-26-2-38m6 38c2-12 0-22 5-34m-1 34c0-10-3-18 0-26" stroke="#5cb85a" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+              <path d="M90 92c-1-10 3-18 1-30m4 30c2-8 0-16 4-22" stroke="#e0685a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="62" cy="92" rx="10" ry="5" fill="#6d766b"/>
+              <use href="#sNeon" x="40" y="62" width="20" height="8"/>
+              <use href="#sNeon" x="52" y="71" width="16" height="6.4"/>
+              <use href="#sAngel" x="68" y="50" width="14" height="19"/>
+              <path d="M17 46h86" stroke="#c9fbff" stroke-opacity=".8" stroke-width="1.2"/>
+              <rect x="16" y="40" width="88" height="62" rx="3" fill="none" stroke="#d6fdff" stroke-opacity=".6" stroke-width="1.6"/>
+              <rect x="12" y="32" width="96" height="9" rx="3" fill="#0a1f21" stroke="#d6fdff" stroke-opacity=".3"/>
+              <path d="M19 41.5h82" stroke="#e6feff" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Аквариумы</h3>
+            <p>От нано на 20 литров до панорамных на 300 литров. Тумбы, крышки и светильники к ним.</p>
+          </div>
+        </li>
+        <li>
+          <div class="pic">
+            <svg viewBox="0 0 120 110" aria-hidden="true">
+              <ellipse cx="60" cy="104" rx="44" ry="3.5" fill="#011a19" fill-opacity=".55"/>
+              <path d="M14 101c14-4 26-3 40-8 12-4 20-12 32-14 8-1 14-6 18-14" fill="none" stroke="#5b3f28" stroke-width="7" stroke-linecap="round"/>
+              <path d="M74 81c4-7 3-14 8-20" fill="none" stroke="#5b3f28" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M16 98.5c13-3.5 25-3 38-7.5" fill="none" stroke="#8a6646" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M46 90C40 74 30 62 22 52c13 6 22 18 26 36z" fill="#3f9a4e"/>
+              <path d="M48 90c-8-10-18-16-30-18 10 6 18 12 26 21z" fill="#2f7d43"/>
+              <path d="M50 90c-1-20 2-40 10-58 3 20 0 38-6 58z" fill="#5cb85a"/>
+              <path d="M54 90c6-16 16-28 30-36-6 14-15 26-26 37z" fill="#4aa852"/>
+              <path d="M51 88c0-18 3-36 8-52M47 88C42 74 34 63 25 54m31 35c7-13 15-23 26-31" fill="none" stroke="#c4f5ab" stroke-opacity=".45" stroke-width="1"/>
+              <ellipse cx="90" cy="99" rx="9" ry="5" fill="#7d867b"/>
+              <ellipse cx="101" cy="101" rx="5" ry="3" fill="#5c655b"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Растения и декор</h3>
+            <p>Живые растения, коряги, камни и грунт: всё, из чего складывается подводный пейзаж.</p>
+          </div>
+        </li>
+        <li>
+          <div class="pic">
+            <svg viewBox="0 0 120 110" aria-hidden="true">
+              <ellipse cx="62" cy="104" rx="40" ry="3.5" fill="#011a19" fill-opacity=".55"/>
+              <rect x="26" y="30" width="38" height="72" rx="7" fill="#183133" stroke="#d6fdff" stroke-opacity=".45" stroke-width="1.4"/>
+              <rect x="30" y="34" width="30" height="20" rx="4" fill="#0f2426"/>
+              <circle cx="38" cy="44" r="2.2" fill="#5fe3e6"/>
+              <path d="M33 62h24m-24 7h24m-24 7h24m-24 7h24m-24 7h24" stroke="#5fe3e6" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M60 38h9c3 0 4 2 4 4v2" fill="none" stroke="#d6fdff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="76" cy="38" r="2.4" fill="none" stroke="#e0ffff" stroke-opacity=".8"/>
+              <circle cx="80" cy="30" r="1.8" fill="none" stroke="#e0ffff" stroke-opacity=".7"/>
+              <circle cx="83" cy="23" r="1.3" fill="none" stroke="#e0ffff" stroke-opacity=".6"/>
+              <rect x="86" y="42" width="12" height="60" rx="6" fill="#d6fdff" fill-opacity=".16" stroke="#d6fdff" stroke-opacity=".6" stroke-width="1.4"/>
+              <path d="M92 54v40" stroke="#ff8a3d" stroke-width="2.4" stroke-dasharray="3 2.5"/>
+              <rect x="84" y="33" width="16" height="11" rx="3" fill="url(#gCoral)"/>
+              <circle cx="92" cy="38.5" r="1.6" fill="#fff4e8"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Оборудование</h3>
+            <p>Фильтры, обогреватели, компрессоры, светильники, CO₂ и тесты для воды.</p>
+          </div>
+        </li>
+        <li>
+          <div class="pic">
+            <svg viewBox="0 0 120 110" aria-hidden="true">
+              <ellipse cx="56" cy="104" rx="30" ry="3.5" fill="#011a19" fill-opacity=".55"/>
+              <rect x="32" y="38" width="48" height="64" rx="8" fill="#d6fdff" fill-opacity=".09"/>
+              <path d="m38 96 5-2 3 3-6 2zm8 3 4-3 4 2-5 3zm9-2 6-1 1 3-6 1zm8 2 5-3 3 2-5 3zm7-3 5 1-1 4-5-2zm-30-6 5-1 2 3-6 1zm9 2 6-2 2 3-6 1zm9-1h5l1 3-6 1zm8 1 5-2 2 3-5 2zm-22-7 5-1 1 3-5 1zm9 1 6-1 1 3h-6zm9-1 5-2 2 3-6 1zm9 2 4-1 2 3-5 1zm-23-6 5-1 1 2-5 1z" fill="#e8742b"/>
+              <path d="m46 99 4-3 4 2-5 3zm17 0 5-3 3 2-5 3zm-14-7 6-2 2 3-6 1zm17 0 5-2 2 3-5 2zm-22-7 5-1 1 3-5 1zm18 0 5-2 2 3-6 1z" fill="#f0b43c"/>
+              <path d="m55 97 6-1 1 3-6 1zm-15-7 5-1 2 3-6 1zm31-3 4-1 2 3-5 1z" fill="#8bb84a"/>
+              <rect x="32" y="56" width="48" height="22" fill="#0b4844"/>
+              <use href="#sNeon" x="44" y="61" width="24" height="10"/>
+              <rect x="32" y="38" width="48" height="64" rx="8" fill="none" stroke="#d6fdff" stroke-opacity=".6" stroke-width="1.6"/>
+              <path d="M38 46c-2 12-2 30 0 46" stroke="#fff" stroke-opacity=".3" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <rect x="29" y="27" width="54" height="13" rx="4" fill="url(#gCoral)"/>
+              <path d="M33 31.5h46" stroke="#ffd9bd" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="m93 50 3 1-1 3-3-1zm4 12 3 .5-.5 3-3-.5zm-6 11 3 1-1 2.5-3-1z" fill="#f0b43c"/>
+              <path d="m99 41 2.5 1-1 2.5-2.5-1zm-3 26 2.5.8-.8 2.4-2.5-.8z" fill="#e8742b"/>
+            </svg>
+          </div>
+          <div>
+            <h3>Корм</h3>
+            <p>Хлопья, гранулы, таблетки для донных рыб, замороженный мотыль и артемия.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Рыбки в наличии -->
+  <section class="band" id="fish" aria-labelledby="fish-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="fish-title">Рыбки в наличии</h2>
+        <p>У каждой рыбки короткая памятка: сколько она вырастет, какая ей нужна вода и с кем её можно поселить.</p>
+      </div>
+      <div class="tools">
+        <div class="filters" role="group" aria-label="Показать рыбок">
+          <button class="chip" type="button" data-tag="all" aria-pressed="true">Все</button>
+          <button class="chip" type="button" data-tag="new" aria-pressed="false">Для новичков</button>
+          <button class="chip" type="button" data-tag="school" aria-pressed="false">Стайные</button>
+          <button class="chip" type="button" data-tag="small" aria-pressed="false">Для небольших аквариумов</button>
+          <button class="chip" type="button" data-tag="sea" aria-pressed="false">Морские</button>
+        </div>
+        <div class="slide-btns">
+          <button type="button" data-slide="-1" aria-label="Предыдущая рыбка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+          <button type="button" data-slide="1" aria-label="Следующая рыбка"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+        </div>
+      </div>
+      <div class="fish-grid" id="fish-grid" tabindex="0" aria-label="Рыбки в наличии"></div>
+      <p class="sample">Цены и наличие указаны для примера.</p>
+    </div>
+  </section>
+
+  <!-- Аквариум под ключ -->
+  <section class="band" id="tanks" aria-labelledby="tanks-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="tanks-title">Аквариум под ключ</h2>
+        <p>Привезём, соберём и запустим. Через месяц в аквариуме уже будут жить рыбки, а вам останется любоваться и кормить их. Аквариумы нарисованы в одном масштабе.</p>
+      </div>
+      <div class="sets">
+        <article class="set">
+          <div class="art" data-art='{"w":40,"h":30,"seed":3,"fish":{"sGuppy":3},"label":"Нано-аквариум 40 на 30 сантиметров"}'></div>
+          <h3>Нано <span>30 л</span></h3>
+          <p class="dims">40 × 25 × 30 см</p>
+          <p>Для стола или полки. Подойдёт петушку или стайке гуппи.</p>
+          <ul class="incl">
+            <li>Светильник</li>
+            <li>Внутренний фильтр</li>
+            <li>Обогреватель 50 Вт</li>
+            <li>Грунт и 5 растений</li>
+          </ul>
+          <div class="set-buy">
+            <p class="price"><small>от</small> 8 900 ₽</p>
+            <a class="btn btn-glass" href="#contacts">Заказать запуск</a>
+          </div>
+        </article>
+        <article class="set">
+          <div class="art" data-art='{"w":80,"h":45,"seed":5,"fish":{"sNeon":8,"sGuppy":2},"label":"Домашний аквариум 80 на 45 сантиметров"}'></div>
+          <h3>Домашний <span>120 л</span></h3>
+          <p class="dims">80 × 35 × 45 см</p>
+          <p>Классика для гостиной: стайка неонов, гуппи и коридорасы.</p>
+          <ul class="incl">
+            <li>Светильник с таймером</li>
+            <li>Внешний фильтр</li>
+            <li>Обогреватель 150 Вт</li>
+            <li>Грунт, коряга и 12 растений</li>
+          </ul>
+          <div class="set-buy">
+            <p class="price"><small>от</small> 27 500 ₽</p>
+            <a class="btn btn-glass" href="#contacts">Заказать запуск</a>
+          </div>
+        </article>
+        <article class="set">
+          <div class="art" data-art='{"w":100,"h":60,"seed":8,"fish":{"sNeon":11,"sAngel":2},"label":"Панорамный аквариум 100 на 60 сантиметров"}'></div>
+          <h3>Панорамный <span>240 л</span></h3>
+          <p class="dims">100 × 40 × 60 см, с тумбой</p>
+          <p>Для настоящего подводного пейзажа и пары скалярий.</p>
+          <ul class="incl">
+            <li>Свет с режимами день, закат и луна</li>
+            <li>Внешний фильтр и CO₂</li>
+            <li>Обогреватель 250 Вт</li>
+            <li>Грунт, камни, коряги и 25 растений</li>
+          </ul>
+          <div class="set-buy">
+            <p class="price"><small>от</small> 79 000 ₽</p>
+            <a class="btn btn-glass" href="#contacts">Заказать запуск</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Как оживает аквариум -->
+  <section class="band" id="launch" aria-labelledby="launch-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="launch-title">Как оживает новый аквариум</h2>
+        <p>Рыбок не заселяют в день покупки. Сначала в фильтре и грунте должны поселиться полезные бактерии, на это уходит около двух недель. Мы проведём вас через каждый шаг.</p>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="day">День 1</span>
+          <div class="art" data-art='{"kind":"step","stage":0,"seed":11,"label":"Аквариум с грунтом, водой, фильтром и обогревателем"}'></div>
+          <div>
+            <h3>Грунт, вода, техника</h3>
+            <p>Промываем грунт, ставим фильтр и обогреватель, заливаем воду с кондиционером.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="day">День 2</span>
+          <div class="art" data-art='{"kind":"step","stage":1,"seed":11,"label":"В аквариуме появились растения, коряга и камни"}'></div>
+          <div>
+            <h3>Растения и декор</h3>
+            <p>Сажаем растения, укладываем коряги и камни. Фильтр работает круглосуточно.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="day">Дни 3–14</span>
+          <div class="art" data-art='{"kind":"step","stage":2,"seed":11,"label":"Вода слегка мутная: заселяются полезные бактерии"}'></div>
+          <div>
+            <h3>Запуск биологии</h3>
+            <p>Бактерии учатся перерабатывать аммиак и нитриты. Вода может ненадолго помутнеть, это нормально.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="day">Дни 14–21</span>
+          <div class="art" data-art='{"kind":"step","stage":3,"seed":11,"label":"Первые четыре гуппи в чистой воде"}'></div>
+          <div>
+            <h3>Первые жители</h3>
+            <p>Когда тест на нитриты показывает ноль, запускаем 3–5 неприхотливых рыбок.</p>
+          </div>
+        </li>
+        <li class="step">
+          <span class="day">Через месяц</span>
+          <div class="art" data-art='{"kind":"step","stage":4,"seed":11,"label":"Аквариум с разросшимися растениями, стайкой неонов и скалярией"}'></div>
+          <div>
+            <h3>Весь аквариум</h3>
+            <p>Добавляем остальных рыб по несколько за раз. Дальше раз в неделю подменяем 20–25% воды.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Услуги -->
+  <section class="band" id="services" aria-labelledby="services-title">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="services-title">Поможем и после покупки</h2>
+        <p>Аквариум живёт годами. Мы рядом, если нужно перевезти рыбок, почистить фильтр или понять, что не так с водой.</p>
+      </div>
+      <ul class="services">
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 9c-5 3-13 11-13 21 0 7 5 11 13 11s13-4 13-11c0-10-8-18-13-21z"/><path d="m21 9.5 3-5 3 5M13.5 23c7-2 14-2 21 0"/><path d="M18 31c3-3 7-3 10 0-3 3-7 3-10 0zm10 0 4-2.5v5z"/></svg>
+          <h3>Доставка рыб</h3>
+          <p>Упаковываем в пакеты с кислородом и термобокс. По городу привезём в день заказа.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 13c-4.5 6-7.5 9.6-7.5 13.4a7.5 7.5 0 0 0 15 0c0-3.8-3-7.4-7.5-13.4z"/><path d="M38.5 19A16 16 0 0 0 10.6 15.6M9.5 31a16 16 0 0 0 27.9 3.4"/><path d="M10 9.5v6.3h6.3M38 40.5v-6.3h-6.3"/></svg>
+          <h3>Обслуживание</h3>
+          <p>Подмена воды, чистка фильтра и стёкол, стрижка растений. Раз в неделю или по вызову.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11h32a3 3 0 0 1 3 3v17a3 3 0 0 1-3 3H22l-8 6v-6H8a3 3 0 0 1-3-3V14a3 3 0 0 1 3-3z"/><path d="M16 22.5c3-3.5 8-3.5 11 0-3 3.5-8 3.5-11 0zm11 0 5-3v6z"/></svg>
+          <h3>Консультации</h3>
+          <p>Подберём совместимых рыб и подскажем, что делать, если вода помутнела. Бесплатно.</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 6h12M19 6v28a4 4 0 0 0 8 0V6M19 22h8"/><path d="M37 28c-2 3-3 4.5-3 6a3 3 0 0 0 6 0c0-1.5-1-3-3-6z"/></svg>
+          <h3>Тест воды</h3>
+          <p>Принесите пробу в бутылке: за пять минут проверим pH, жёсткость, нитриты и нитраты.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Контакты -->
+  <section class="band" id="contacts" aria-labelledby="contacts-title">
+    <div class="wrap visit">
+      <div class="visit-main">
+        <h2 id="contacts-title">Приходите посмотреть на рыбок вживую</h2>
+        <p>В зале стоят показательные аквариумы: видно, как рыбки держатся стайкой и ладят с соседями. Выберете тех, кто понравится, а мы поможем с остальным.</p>
+        <a class="phone-big" href="tel:+79990000000">+7 (999) 000-00-00</a>
+        <div class="actions">
+          <a class="btn btn-coral" href="tel:+79990000000">Позвонить</a>
+          <a class="btn btn-glass" href="#fish">Посмотреть рыбок</a>
+        </div>
+      </div>
+      <dl class="visit-info">
+        <div><dt>Адрес</dt><dd>ул. Морская, 15</dd><dd class="sub">Вход со двора, первый этаж</dd></div>
+        <div><dt>Часы работы</dt><dd>Каждый день с 10:00 до 21:00</dd></div>
+        <div><dt>Доставка</dt><dd>По городу в день заказа</dd><dd class="sub">Рыбок везём в термобоксе</dd></div>
+      </dl>
+      <p class="sample">Адрес, телефон и цены на странице приведены для примера.</p>
+    </div>
+  </section>
+
+  <!-- Минута тишины: вечерний аквариум -->
+  <section class="calm" id="calm" aria-labelledby="calm-title">
+    <div class="tank tank-dusk" data-tank="dusk">
+      <canvas class="tank-water" aria-hidden="true"></canvas>
+      <canvas class="tank-life" role="img" aria-label="Вечерний аквариум: скалярии и неоны медленно плавают в лунном свете"></canvas>
+      <div class="tank-copy" data-avoid>
+        <h2 id="calm-title">Минута тишины</h2>
+        <p>В детстве аквариум кажется чудом: целый мир за стеклом, который живёт по своим правилам. Повзрослев, к нему возвращаешься за тишиной. Смотришь, как скалярия медленно поворачивается к свету, и мысли становятся спокойнее.</p>
+        <button class="btn btn-glass" type="button" data-calm="dusk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 9.5c3-2.2 6 2.2 9 0s6-2.2 9 0M3 15.5c3-2.2 6 2.2 9 0s6-2.2 9 0"/></svg>
+          Смотреть на аквариум
+        </button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <a class="foot-brand" href="#top"><img src="img/wordmark.webp" alt="Зоомагазин «Афалина»" width="231" height="64" loading="lazy"></a>
+    <nav aria-label="Разделы внизу страницы">
+      <a href="#catalog">Каталог</a>
+      <a href="#fish">Рыбки</a>
+      <a href="#tanks">Аквариумы</a>
+      <a href="#launch">Как запустить</a>
+      <a href="#services">Услуги</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <p>© 2026 Зоомагазин «Афалина»</p>
+  </div>
+</footer>
+
+<!-- Корзина -->
+<div class="cart" id="cart" hidden>
+  <div class="cart-shade" data-close></div>
+  <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+    <div class="cart-head">
+      <h2 id="cart-title">Корзина</h2>
+      <button class="icon-btn" type="button" data-close aria-label="Закрыть корзину">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <ul class="cart-list" id="cart-list"></ul>
+    <p class="cart-empty" id="cart-empty">Здесь пока пусто. Загляните к рыбкам — там есть из кого выбрать.</p>
+    <div class="cart-foot" id="cart-foot" hidden>
+      <p class="cart-total">Итого <b id="cart-total">0 ₽</b></p>
+      <a class="btn btn-coral" href="tel:+79990000000">Оформить по телефону</a>
+      <p class="cart-note">Телефон магазина: +7 (999) 000-00-00. Перед доставкой созвонимся, проверим, уживутся ли рыбки вместе, и упакуем их в пакеты с кислородом.</p>
+    </div>
+  </aside>
+</div>
+
+<!-- Управление в режиме «Минута тишины» -->
+<div class="calm-bar" id="calm-bar" hidden>
+  <button class="btn btn-glass" type="button" id="calm-sound" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>
+    Звук воды
+  </button>
+  <button class="btn btn-glass" type="button" id="calm-exit">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    Вернуться
+  </button>
+</div>
+
+<script src="js/fish.js" defer></script>
+<script src="js/tank.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
